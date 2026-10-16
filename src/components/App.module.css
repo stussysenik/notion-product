@@ -1,0 +1,20 @@
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  grid-template-rows: 1fr;
+  height: 100vh;
+  gap: 0;
+  overflow: hidden;
+}
+
+.pageArea {
+  overflow-y: auto;
+  min-height: 0;
+  background: var(--color-background);
+}
+
+@media (max-width: 768px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+}

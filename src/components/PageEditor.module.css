@@ -1,0 +1,14 @@
+.editor {
+  padding: var(--space-4);
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: var(--space-3);
+  outline: none;
+  white-space: pre-wrap;
+}
