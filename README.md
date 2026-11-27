@@ -1,32 +1,29 @@
-# React + TypeScript + Vite
+# notion-product
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Notion-style block editor on Vite 8 and React 19, with caret math and block mutations kept outside the component tree.
 
-Currently, two official plugins are available:
+**Reviewed 2026-11-27** · 2026-10-16 → 2026-10-16 · 1 commit
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **What it is** — Browser editor with a sidebar, editable blocks and a nanostores workspace atom.
+- **Focus** — Make selection behavior and block operations testable without rendering React.
+- **Learning outcome** — Insert, split and reorder blocks while `getCaret`/`setCaret` placement survives each immutable update.
+- **Innovation** — `src/domain/` holds plain functions plus Vitest cases for the model and caret; components only dispatch them.
+- **Build** — one-day build, 1 commit
 
-## React Compiler
+## Screenshots / evidence
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+![Hero artwork](src/assets/hero.png)
 
-## Expanding the Oxlint configuration
+Bundled hero asset — an image in `src/assets`, not a captured screenshot.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Run
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm run dev
+npm run build
+npm run check
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Details
+
+For production, the template recommends enabling type-aware lint rules through `oxlint-tsgolint`; `husky` and `lint-staged` wire `oxlint --fix` with Prettier on commit.
